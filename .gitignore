@@ -1,0 +1,67 @@
+# .gitignore for Amagi Stream Stitching Platform
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Storage (runtime generated)
+backend/storage/output/*
+backend/storage/logs/*
+backend/storage/videos/*
+backend/storage/temp/*
+backend/storage/media/*
+
+# Keep directory structure
+!backend/storage/output/.gitkeep
+!backend/storage/logs/.gitkeep
+!backend/storage/videos/.gitkeep
+!backend/storage/temp/.gitkeep
+!backend/storage/media/.gitkeep
+
+# Build outputs
+dist/
+build/
+*.log
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+coverage/
+.nyc_output/
+
+# Production
+*.pem
+*.key
+*.cert
+
+# Docker
+.dockerignore
+
+# OS
+Thumbs.db
+.DS_Store
+*.bak
+
+# Temporary
+*.tmp
+*.temp
+.cache/

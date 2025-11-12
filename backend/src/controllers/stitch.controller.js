@@ -10,6 +10,7 @@ let stitchState = {
     resolution: process.env.DEFAULT_RESOLUTION || '1920x1080',
     framerate: parseInt(process.env.DEFAULT_FRAMERATE) || 30,
     bitrate: process.env.DEFAULT_BITRATE || '4000k',
+    selectedAudioSource: 0, // Index of stream to use for audio
   },
   startedAt: null,
   process: null,

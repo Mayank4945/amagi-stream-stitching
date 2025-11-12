@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const stitchController = require('../controllers/stitch.controller');
+const { selectAudioSource } = require('../controllers/audioSource');
 const { validateStitchConfig } = require('../middleware/validation');
 
 /**
@@ -44,5 +45,12 @@ router.get('/layouts', stitchController.getAvailableLayouts);
  * @access  Public
  */
 router.post('/snapshot', stitchController.takeSnapshot);
+
+/**
+ * @route   POST /api/stitch/audio-source
+ * @desc    Select audio source from grid position
+ * @access  Public
+ */
+router.post('/audio-source', selectAudioSource);
 
 module.exports = router;

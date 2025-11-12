@@ -99,11 +99,18 @@ exports.startStitching = async (streams, config) => {
     const filterComplex = generateFilterComplex(streams, config);
     command.complexFilter(filterComplex);
 
+    // Select audio source (default to first stream if not specified)
+    const audioSourceIndex = config.selectedAudioSource || 0;
+    const audioMap = audioSourceIndex < streams.length ? `${audioSourceIndex}:a` : '0:a';
+
     // Output configuration
     command
       .outputOptions([
         '-map', '[outv]',
+        '-map', audioMap, // Map audio from selected stream
         '-c:v', 'libx264',
+        '-c:a', 'aac', // Audio codec
+        '-b:a', process.env.DEFAULT_AUDIO_BITRATE || '128k', // Audio bitrate
         '-preset', 'veryfast',
         '-b:v', config.bitrate,
         '-maxrate', config.bitrate,

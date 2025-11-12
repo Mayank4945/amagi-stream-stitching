@@ -14,6 +14,7 @@ dotenv.config();
 const streamRoutes = require('./routes/stream.routes');
 const stitchRoutes = require('./routes/stitch.routes');
 const healthRoutes = require('./routes/health.routes');
+const authRoutes = require('./routes/auth.routes');
 
 // Import services
 const logger = require('./utils/logger');
@@ -50,6 +51,7 @@ app.use(requestLogger);
 app.use('/output', express.static('storage/output'));
 
 // API Routes
+app.use('/api/auth', authRoutes);
 app.use('/api/streams', streamRoutes);
 app.use('/api/stitch', stitchRoutes);
 app.use('/api/health', healthRoutes);
@@ -61,6 +63,7 @@ app.get('/', (req, res) => {
     version: '1.0.0',
     status: 'operational',
     endpoints: {
+      auth: '/api/auth',
       streams: '/api/streams',
       stitch: '/api/stitch',
       health: '/api/health',
@@ -202,8 +205,11 @@ process.on('uncaughtException', (error) => {
 });
 
 process.on('unhandledRejection', (reason, promise) => {
-  logger.error('Unhandled Rejection at:', promise, 'reason:', reason);
-  process.exit(1);
+  logger.error('Unhandled Rejection:', { reason: reason?.message || reason, stack: reason?.stack });
+  // Don't exit in development for better debugging
+  if (process.env.NODE_ENV === 'production') {
+    process.exit(1);
+  }
 });
 
 module.exports = { app, server, io };
